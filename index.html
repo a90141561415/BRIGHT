@@ -4,16 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>西方直轄無極紫蓮寺｜2027 丁未羊年 12生肖查詢與家庭多人線上點燈祈福</title>
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="西方直轄無極紫蓮寺" />
-    <meta property="og:title" content="西方直轄無極紫蓮寺｜2027 丁未羊年・12生肖安太歲與線上點燈祈福" />
-    <meta property="og:description" content="歲次丁未年（值年太歲繆丙大將軍），提供12生肖流年神煞查詢與七大祈福聖燈（光明、太歲、消災、元辰、智慧、藥師、財神）線上登記。" />
-    <meta property="og:url" content="https://a90141561415.github.io/BRIGHT/" />
-    <meta property="og:image" content="https://a90141561415.github.io/BRIGHT/banner.jpg" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <script src="https://cdn.tailwindcss.com"></script>
     <style>
         /* =====================================================================
-           1. 全域設計變數與宣紙古典美學樣式 (純原生 CSS，無外部框架依賴)
+           1. 全域設計變數與宣紙古典美學樣式
            ===================================================================== */
         :root {
             --bg-paper: #FAF6EE;
@@ -59,7 +53,7 @@
             background-size: 26px 26px;
             background-position: 0 0, 13px 13px;
             color: var(--ink-dark);
-            font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
             line-height: 1.65;
             overflow-x: hidden;
             width: 100%;
@@ -70,7 +64,7 @@
         }
 
         /* =====================================================================
-           2. 雙層自適應頁首 (手機直向螢幕第一列完整顯示寺名，第二列並排按鈕)
+           2. 雙層自適應頁首
            ===================================================================== */
         .site-header {
             position: sticky;
@@ -214,7 +208,7 @@
         }
 
         /* =====================================================================
-           3. 主視覺橫幅 Hero Banner (紫金漸層與蓮花光暈裝飾)
+           3. 主視覺橫幅 Hero Banner
            ===================================================================== */
         .hero-section {
             background:
@@ -398,7 +392,7 @@
             border: 1px solid var(--border-light);
             border-radius: var(--radius-md);
             padding: 15px;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
         }
 
         .converter-controls {
@@ -462,7 +456,7 @@
             font-weight: 600;
         }
 
-        /* 12生肖快捷按鈕網格 (4x3 手機 / 6x2 桌機) */
+        /* 12生肖快捷按鈕網格 */
         .zodiac-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -488,11 +482,9 @@
             gap: 3px;
             cursor: pointer;
             transition: all 0.18s;
-            user-select: none;
         }
 
-        /* 確保按鈕內部子元素不攔截點擊事件，點任何位置都直接觸發按鈕 */
-        .zodiac-btn > * {
+        .zodiac-btn * {
             pointer-events: none;
         }
 
@@ -504,43 +496,39 @@
         .zodiac-btn.active {
             background: var(--purple-light);
             border-color: var(--purple-main);
-            box-shadow: 0 4px 12px rgba(91, 58, 102, 0.22);
+            box-shadow: 0 4px 12px rgba(91, 58, 102, 0.18);
         }
 
-        /* 2027 丁未年犯太歲四大生肖（羊、牛、狗、鼠）專屬硃砂紅金漸層填充 */
+        /* 犯太歲四大生肖（羊、牛、狗、鼠）醒目紅金填色 */
         .zodiac-btn.fan-taisui {
-            background: linear-gradient(145deg, #9E261C 0%, #731811 100%);
+            background: linear-gradient(155deg, #B53324 0%, #861D12 100%);
             border: 2px solid #E8C066;
-            box-shadow: 0 4px 12px rgba(168, 50, 38, 0.25);
-        }
-
-        .zodiac-btn.fan-taisui:hover {
-            background: linear-gradient(145deg, #B22C20 0%, #831B13 100%);
-            border-color: #FFE8A3;
-            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(168, 50, 38, 0.24);
         }
 
         .zodiac-btn.fan-taisui .z-name {
             color: #FFFFFF;
-            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
         }
 
         .zodiac-btn.fan-taisui .z-star-sub {
-            color: #FFE8A3;
+            color: #FFE49E;
         }
 
-        .zodiac-btn.fan-taisui .z-tag.tag-fan {
+        .zodiac-btn.fan-taisui .z-tag {
             background: #FFE8A3;
-            color: #4A120D;
-            border: 1px solid #FFF8DC;
+            color: #7A180D;
             font-weight: 800;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
+        }
+
+        .zodiac-btn.fan-taisui:hover {
+            background: linear-gradient(155deg, #C63929 0%, #962216 100%);
+            border-color: #FFF0BE;
         }
 
         .zodiac-btn.fan-taisui.active {
-            background: linear-gradient(145deg, #8F1E15 0%, #5E110B 100%);
+            background: linear-gradient(155deg, #9C2214 0%, #681209 100%);
             border: 2.5px solid #FFE8A3;
-            box-shadow: 0 0 0 3px #E8C066, 0 8px 20px rgba(168, 50, 38, 0.45);
+            box-shadow: 0 0 0 3px rgba(197, 155, 73, 0.45), 0 6px 16px rgba(168, 50, 38, 0.36);
             transform: translateY(-2px);
         }
 
@@ -570,7 +558,7 @@
         }
 
         .tag-fan {
-            background: rgba(168, 50, 38, 0.12);
+            background: rgba(168, 50, 38, 0.14);
             color: var(--red-cinnabar);
         }
 
@@ -584,7 +572,7 @@
             color: var(--purple-deep);
         }
 
-        /* 生肖診斷詳解卡 (zodiac-detail-panel) */
+        /* 生肖診斷詳解卡 */
         .zodiac-detail-panel {
             background: linear-gradient(to bottom right, #FCF9F4, #F7F0FA);
             border: 1.5px solid #D9C6E0;
@@ -593,40 +581,26 @@
             transition: all 0.25s ease;
         }
 
-        /* 犯太歲四大生肖選中時，診斷詳解卡同步切換為暖紅金漸層底色與硃砂邊框 */
         .zodiac-detail-panel.is-fan-taisui {
-            background: linear-gradient(135deg, #FFF5F3 0%, #FDE8E4 100%);
-            border: 2px solid #A83226;
-            box-shadow: 0 6px 20px rgba(168, 50, 38, 0.16);
+            background: linear-gradient(145deg, #FFF7F4 0%, #FDECE6 100%);
+            border: 2px solid #C84B3C;
+            box-shadow: 0 6px 20px rgba(168, 50, 38, 0.12);
         }
 
-        .zodiac-detail-panel.is-fan-taisui .zd-name {
-            color: #8A1B12;
-        }
-
-        .zodiac-detail-panel.is-fan-taisui .zd-status-badge.tag-fan {
-            background: linear-gradient(135deg, #9E261C, #731811);
-            color: #FFE8A3;
-            border: 1px solid #E8C066;
-        }
-
-        .zd-fan-alert {
+        .zd-taisui-alert {
             display: none;
-            background: linear-gradient(135deg, #9E261C, #731811);
+            background: linear-gradient(135deg, #A83226, #821C12);
             color: #FFE8A3;
-            border: 1px solid #E8C066;
-            border-radius: var(--radius-sm);
-            padding: 9px 13px;
-            margin-bottom: 13px;
             font-size: 13px;
             font-weight: 800;
-            letter-spacing: 0.03em;
-            align-items: center;
-            gap: 7px;
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 14px;
+            letter-spacing: 0.04em;
         }
 
-        .zodiac-detail-panel.is-fan-taisui .zd-fan-alert {
-            display: flex;
+        .zodiac-detail-panel.is-fan-taisui .zd-taisui-alert {
+            display: block;
         }
 
         .zd-header {
@@ -654,6 +628,10 @@
             font-size: 20px;
             font-weight: 800;
             color: var(--purple-deep);
+        }
+
+        .zodiac-detail-panel.is-fan-taisui .zd-name {
+            color: #8E2015;
         }
 
         .zd-years {
@@ -1036,6 +1014,43 @@
             color: var(--ink-muted);
         }
 
+        /* 結構化出生年月日與時辰選擇列 */
+        .birth-picker-row {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 8px;
+        }
+
+        .birth-picker-subrow {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1.15fr;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        @media (min-width: 720px) {
+            .birth-picker-wrapper {
+                display: grid;
+                grid-template-columns: 0.9fr 1.5fr 0.85fr 0.85fr 1.1fr;
+                gap: 8px;
+            }
+            .birth-picker-row,
+            .birth-picker-subrow {
+                display: contents;
+            }
+        }
+
+        .birth-preview-pill {
+            margin-top: 6px;
+            font-size: 12.5px;
+            color: var(--purple-deep);
+            background: var(--bg-soft);
+            border: 1px solid var(--border-light);
+            padding: 6px 11px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+        }
+
         .wish-chips {
             display: flex;
             flex-wrap: wrap;
@@ -1059,7 +1074,7 @@
             background: var(--gold-soft);
         }
 
-        /* 成員專屬七大祈福聖燈選擇區 (每人每燈限點 1 盞) */
+        /* 成員專屬七大祈福聖燈選擇區 */
         .member-lamps-box {
             margin-top: 18px;
             padding-top: 15px;
@@ -1257,7 +1272,6 @@
             font-weight: 700;
         }
 
-        /* 單盞切換按鈕（每人每燈限點 1 盞：點擊點亮 / 再次點擊取消） */
         .btn-lamp-toggle {
             display: inline-flex;
             align-items: center;
@@ -1408,7 +1422,7 @@
             cursor: pointer;
         }
 
-        /* 全戶即時結算看板 */
+        /* 全戶結緣金即時結算看板 */
         .summary-banner {
             background: linear-gradient(135deg, var(--purple-deep), #3B2046);
             color: #FFFFFF;
@@ -1645,7 +1659,7 @@
         }
 
         /* =====================================================================
-           8. 頁尾 (底部安全留白 padding-bottom: 120px，不含任何設定按鈕)
+           8. 頁尾
            ===================================================================== */
         .site-footer {
             text-align: center;
@@ -1697,7 +1711,6 @@
 </head>
 <body>
 
-    <!-- 浮動提示訊息 -->
     <div id="toast" class="toast-msg" role="status" aria-live="polite"></div>
 
     <!-- =====================================================================
@@ -1735,7 +1748,7 @@
             <h1 class="hero-title serif">西方直轄無極紫蓮寺</h1>
             <p class="hero-subtitle serif">2027 丁未羊年・12生肖安太歲與七大祈福聖燈</p>
             <p class="hero-desc">
-                一燈能除千年暗，一智能滅萬年愚。本寺奉祀諸佛菩薩與值年太歲星君，啟建「光明燈」為主燈領航，帶動「太歲、智慧、藥師、消災、元辰、財神」六大副燈（每盞 NT$ 800），支援全戶家庭一次登記並與寺廟燈座餘額即時同步。
+                一燈能除千年暗，一智能滅萬年愚。本寺奉祀諸佛菩薩與值年太歲星君，啟建「光明燈」為主燈領航，帶動「太歲、智慧、藥師、消災、元辰、財神」六大副燈（每盞結緣金 NT$ 800），支援全戶家庭一次登記並與寺廟燈座餘額即時同步。
             </p>
             <div class="hero-btns">
                 <a href="#zodiacSection" class="btn-hero-primary">🔍 查詢 2027 生肖太歲</a>
@@ -1756,7 +1769,6 @@
                 <p class="section-desc">輸入西元或民國出生年份自動換算，或直接點選下方生肖查看十二神煞解析與點燈建議</p>
             </div>
 
-            <!-- 2027 立春與農曆春節交界提醒 -->
             <div class="solar-notice">
                 <span style="font-size:19px;">📅</span>
                 <div>
@@ -1779,19 +1791,19 @@
                 </div>
             </div>
 
-            <!-- 12生肖快捷按鈕網格 (子鼠～亥豬，犯太歲四生肖採紅金漸層填充) -->
+            <!-- 12生肖快捷按鈕網格（無上方文字圖例條，犯太歲四大生肖紅金醒目填色） -->
             <div class="zodiac-grid" id="zodiacGrid">
                 <button type="button" class="zodiac-btn fan-taisui" data-zodiac="鼠" onclick="selectZodiac('鼠')">
                     <span class="z-emoji">🐭</span>
                     <span class="z-name serif">子鼠</span>
                     <span class="z-star-sub">主星：死符</span>
-                    <span class="z-tag tag-fan">🏮 害太歲</span>
+                    <span class="z-tag">🏮 害太歲</span>
                 </button>
                 <button type="button" class="zodiac-btn fan-taisui" data-zodiac="牛" onclick="selectZodiac('牛')">
                     <span class="z-emoji">🐮</span>
                     <span class="z-name serif">丑牛</span>
                     <span class="z-star-sub">主星：歲破</span>
-                    <span class="z-tag tag-fan">🏮 沖／刑太歲</span>
+                    <span class="z-tag">🏮 沖／刑太歲</span>
                 </button>
                 <button type="button" class="zodiac-btn" data-zodiac="虎" onclick="selectZodiac('虎')">
                     <span class="z-emoji">🐯</span>
@@ -1827,7 +1839,7 @@
                     <span class="z-emoji">🐑</span>
                     <span class="z-name serif">未羊</span>
                     <span class="z-star-sub">主星：太歲</span>
-                    <span class="z-tag tag-fan">🏮 值太歲</span>
+                    <span class="z-tag">🏮 值太歲</span>
                 </button>
                 <button type="button" class="zodiac-btn" data-zodiac="猴" onclick="selectZodiac('猴')">
                     <span class="z-emoji">🐵</span>
@@ -1845,7 +1857,7 @@
                     <span class="z-emoji">🐶</span>
                     <span class="z-name serif">戌狗</span>
                     <span class="z-star-sub">主星：太陰</span>
-                    <span class="z-tag tag-fan">🏮 刑／破太歲</span>
+                    <span class="z-tag">🏮 刑／破太歲</span>
                 </button>
                 <button type="button" class="zodiac-btn" data-zodiac="豬" onclick="selectZodiac('豬')">
                     <span class="z-emoji">🐷</span>
@@ -1855,13 +1867,11 @@
                 </button>
             </div>
 
-            <!-- 生肖診斷詳解卡 (zodiacDetailPanel) -->
+            <!-- 生肖診斷詳解卡 -->
             <div class="zodiac-detail-panel is-fan-taisui" id="zodiacDetailPanel">
-                <div class="zd-fan-alert" id="zdFanAlert">
-                    <span>🏮</span>
-                    <span>2027 丁未年犯太歲重點提醒：此生肖流年沖犯歲君，建議優先安奉【太歲燈】化解沖煞！</span>
+                <div class="zd-taisui-alert" id="zdTaiSuiAlert">
+                    🏮 2027 丁未年犯太歲重點生肖｜建議務必安奉【太歲燈】並點亮主燈【光明燈】護佑平安
                 </div>
-
                 <div class="zd-header">
                     <div class="zd-title-group">
                         <span class="zd-big-emoji" id="zdEmoji">🐑</span>
@@ -1876,7 +1886,6 @@
                     </div>
                 </div>
 
-                <!-- 伴隨吉凶神煞雙色標籤列 -->
                 <div class="zd-stars-box" id="zdStarsBox">
                     <span class="zd-stars-label">✨ 伴隨吉凶神煞：</span>
                     <span class="star-chip-auspicious">吉星・華蓋</span>
@@ -1909,12 +1918,12 @@
              ===================================================================== -->
         <section id="registrationSection" class="card-box">
             <div class="section-header">
-                <span class="section-tag">每盞 NT$ 800 ・ 每人每燈限點 1 盞 ・ 支援全戶一次登記</span>
+                <span class="section-tag">每盞結緣金 NT$ 800 ・ 每人每燈限點 1 盞 ・ 支援全戶一次登記</span>
                 <h2 class="section-title serif">紫蓮寺七大聖燈即時庫存 ＆ 家庭多人線上登記</h2>
                 <p class="section-desc">每位祈福人皆需先點亮主燈【光明燈】（1 盞），方可解鎖點選其餘六大副燈（各限 1 盞）；燈座餘額與寺廟後台即時同步</p>
             </div>
 
-            <!-- 頂部即時庫存看板 -->
+            <!-- 頂部即時庫存看板（僅顯示剩餘數量，不顯示總盞數） -->
             <div class="inventory-status-bar">
                 <div class="inv-bar-top">
                     <span class="inv-bar-title">🏮 本寺七大聖燈即時可登記餘額（與後台試算表即時連動）</span>
@@ -1956,49 +1965,40 @@
                         <span>全戶統一聯絡與匯款資訊（整筆訂單填寫一次即可）</span>
                     </div>
 
-                    <!-- 紫蓮寺匯款帳戶資訊卡 -->
                     <div class="bank-info-card">
                         <div class="bank-details">
                             <div><strong>🏛️ 戶名：</strong>温璿詠</div>
                             <div><strong>💳 匯款帳號：</strong><span style="font-family:monospace; font-size:15.5px; font-weight:800;">011506189308</span>（國泰世華銀行 013）</div>
-                            <div><strong>💰 點燈費用：</strong>每盞一律新台幣 800 元整</div>
+                            <div><strong>💰 點燈費用：</strong>每盞結緣金一律新台幣 800 元整</div>
                         </div>
                         <button type="button" class="btn-copy-bank" onclick="copyBankAccount()">📋 一鍵複製帳號</button>
                     </div>
 
                     <div class="form-grid">
-                        <!-- 聯絡電話 (必填) -->
                         <div class="form-group">
                             <label class="form-label" for="inputPhone">聯絡電話 <span class="req">*</span></label>
                             <input type="tel" id="inputPhone" class="form-control" placeholder="例如：0912-345-678" inputmode="tel" required>
                         </div>
 
-                        <!-- 匯款帳號後五碼 (必填，附現場現金繳納勾選) -->
                         <div class="form-group">
                             <label class="form-label" for="inputLast5">匯款帳號後五碼 <span class="req">*</span></label>
                             <input type="text" id="inputLast5" class="form-control" placeholder="請輸入轉帳帳號後 5 碼" maxlength="10" inputmode="numeric">
                             <label class="cash-check-row">
                                 <input type="checkbox" id="chkCashPay" onchange="toggleCashPay()">
-                                <span>現場現金繳納（免填後五碼）</span>
+                                <span>現場現金繳納結緣金（免填後五碼）</span>
                             </label>
-                        </div>
-
-                        <!-- 居住地址 (未填預設台灣省善信吉居) -->
-                        <div class="form-group form-full">
-                            <label class="form-label" for="inputAddress">居住地址（疏文登錄，未填預設「台灣省善信吉居」）</label>
-                            <input type="text" id="inputAddress" class="form-control" placeholder="未填預設「台灣省善信吉居」">
                         </div>
                     </div>
                 </div>
 
-                <!-- 全戶即時結算看板 -->
+                <!-- 全戶結緣金即時結算看板 -->
                 <div class="summary-banner">
                     <div class="summary-items" id="householdSummaryText">
                         目前共 1 位祈福人｜尚未選擇聖燈（請先為祈福人點亮主燈【光明燈】）
                     </div>
                     <div class="summary-totals">
                         <span class="total-count-label">全戶共 <strong id="grandTotalCount">0</strong> 盞</span>
-                        <span class="total-amount-val serif"> NT$ <span id="grandTotalAmount">0</span></span>
+                        <span class="total-amount-val serif">結緣金 NT$ <span id="grandTotalAmount">0</span></span>
                     </div>
                 </div>
 
@@ -2020,7 +2020,6 @@
                 <p style="font-size:13.5px; color:rgba(255,255,255,0.88);">一燈照破千年暗，願佛光普照信眾大德闔家康泰</p>
             </div>
 
-            <!-- 七星蓮花燈陣祈福儀式區 -->
             <div class="lotus-array-box">
                 <div class="lotus-array-title serif">🪷 紫蓮寺七星蓮花聖燈陣（全戶點亮聖燈綻放光明）🪷</div>
                 <div class="seven-lamps-stage">
@@ -2062,12 +2061,10 @@
                 </div>
             </div>
 
-            <!-- 雲端試算表寫入狀態 -->
             <div class="cloud-sync-status" id="cloudSyncStatus">
                 ⏳ 正在處理報名資料...
             </div>
 
-            <!-- 全戶報名對帳明細單 + LINE 一鍵傳送 + PNG 疏文卡 -->
             <div class="receipt-box">
                 <div class="receipt-title">
                     <span>📋 全戶報名對帳明細單</span>
@@ -2090,9 +2087,6 @@
 
     </main>
 
-    <!-- =====================================================================
-         頁尾 (底部安全留白緩衝 padding-bottom: 120px，不含任何設定按鈕)
-         ===================================================================== -->
     <footer class="site-footer">
         <div class="footer-temple serif">西方直轄無極紫蓮寺・2027 丁未羊年值年太歲繆丙大將軍・七大祈福聖燈線上登記</div>
         <p>願以此善緣迴向十方法界，祈求風調雨順、國泰民安、闔家康泰、福慧圓滿。</p>
@@ -2108,16 +2102,16 @@
         const LAMP_PRICE = 800;
 
         /* =====================================================================
-           2. 七大聖燈上限與即時庫存狀態
+           2. 七大聖燈容量與即時庫存狀態（僅顯示剩餘數量，不顯示總盞數）
            ===================================================================== */
         const DEFAULT_LAMP_CAPS = {
             guangming: 52,
             taisui: 52,
-            zhihui: 26,
-            yaoshi: 26,
             xiaozai: 52,
             yuanchen: 32,
-            caishen: 72
+            caishen: 72,
+            zhihui: 26,
+            yaoshi: 26
         };
 
         let lampRemaining = { ...DEFAULT_LAMP_CAPS };
@@ -2129,8 +2123,8 @@
         const ZODIAC_DATA = {
             '羊': {
                 branch: '未羊', emoji: '🐑', years: '1943、1955、1967、1979、1991、2003、2015、2027',
-                mainStar: '太歲',
-                statusText: '值太歲（本命年）', statusClass: 'tag-fan', isFanTaiSui: true,
+                mainStar: '太歲', isFan: true,
+                statusText: '值太歲（本命年）', statusClass: 'tag-fan',
                 goodStars: ['華蓋', '歲駕'],
                 badStars: ['劍鋒', '伏尸'],
                 fortune: '伴隨華蓋、歲駕、劍鋒、伏尸。責任與壓力放大，宜沈澱進修、忌盲目擴張，留意血光與身心疲勞。',
@@ -2141,8 +2135,8 @@
             },
             '猴': {
                 branch: '申猴', emoji: '🐵', years: '1944、1956、1968、1980、1992、2004、2016',
-                mainStar: '太陽',
-                statusText: '平穩（無直接沖合）', statusClass: 'tag-noble', isFanTaiSui: false,
+                mainStar: '太陽', isFan: false,
+                statusText: '平穩（無直接沖合）', statusClass: 'tag-noble',
                 goodStars: ['太陽', '紅鸞'],
                 badStars: ['劫煞', '天空'],
                 fortune: '伴隨紅鸞、劫煞、天空。太陽照臨、人緣與桃花旺，但防應酬破財或情緒波動。',
@@ -2153,8 +2147,8 @@
             },
             '雞': {
                 branch: '酉雞', emoji: '🐔', years: '1945、1957、1969、1981、1993、2005、2017',
-                mainStar: '喪門',
-                statusText: '平穩（制喪門・文昌護持）', statusClass: 'tag-warn', isFanTaiSui: false,
+                mainStar: '喪門', isFan: false,
+                statusText: '平穩（制喪門・文昌護持）', statusClass: 'tag-warn',
                 goodStars: ['天乙貴人', '文昌'],
                 badStars: ['喪門', '地喪'],
                 fortune: '伴隨天乙貴人、文昌、地喪。雖有喪門星，但得丁年雙貴人與文昌護持，利於考試進修，多關心家中長輩健康。',
@@ -2165,8 +2159,8 @@
             },
             '狗': {
                 branch: '戌狗', emoji: '🐶', years: '1946、1958、1970、1982、1994、2006、2018',
-                mainStar: '太陰',
-                statusText: '刑太歲、破太歲', statusClass: 'tag-fan', isFanTaiSui: true,
+                mainStar: '太陰', isFan: true,
+                statusText: '刑太歲、破太歲', statusClass: 'tag-fan',
                 goodStars: ['太陰', '地解'],
                 badStars: ['貫索', '勾神'],
                 fortune: '伴隨地解、貫索、勾神。有女性貴人相助，但易受人際或合夥牽連，切忌作保、借貸或簽署模糊合約。',
@@ -2177,8 +2171,8 @@
             },
             '豬': {
                 branch: '亥豬', emoji: '🐷', years: '1947、1959、1971、1983、1995、2007、2019',
-                mainStar: '五鬼',
-                statusText: '三合太歲（亥卯未・制五鬼）', statusClass: 'tag-warn', isFanTaiSui: false,
+                mainStar: '五鬼', isFan: false,
+                statusText: '三合太歲（亥卯未・制五鬼）', statusClass: 'tag-warn',
                 goodStars: ['天乙貴人', '三台'],
                 badStars: ['五鬼', '官符', '指背'],
                 fortune: '伴隨天乙貴人、三台、官符、指背。事業有貴人提拔與升遷機會，但易招小人嫉妒與文書是非，處事須依規矩。',
@@ -2189,8 +2183,8 @@
             },
             '鼠': {
                 branch: '子鼠', emoji: '🐭', years: '1936、1948、1960、1972、1984、1996、2008、2020',
-                mainStar: '死符',
-                statusText: '害太歲（子未害・制死符）', statusClass: 'tag-fan', isFanTaiSui: true,
+                mainStar: '死符', isFan: true,
+                statusText: '害太歲（子未害・制死符）', statusClass: 'tag-fan',
                 goodStars: ['月德'],
                 badStars: ['死符', '小耗', '咸池'],
                 fortune: '伴隨月德、小耗、咸池。防暗中溝通誤會、爛桃花與小額破財，幸有大吉星月德逢凶化吉。',
@@ -2201,8 +2195,8 @@
             },
             '牛': {
                 branch: '丑牛', emoji: '🐮', years: '1937、1949、1961、1973、1985、1997、2009、2021',
-                mainStar: '歲破',
-                statusText: '沖太歲、刑太歲', statusClass: 'tag-fan', isFanTaiSui: true,
+                mainStar: '歲破', isFan: true,
+                statusText: '沖太歲、刑太歲', statusClass: 'tag-fan',
                 goodStars: ['唐符'],
                 badStars: ['歲破', '大耗', '欄干'],
                 fortune: '伴隨大耗、唐符、欄干。變動最大的一宮（易有搬家、轉職或大筆開銷），宜主動求變、預留緊急預備金。',
@@ -2213,8 +2207,8 @@
             },
             '虎': {
                 branch: '寅虎', emoji: '🐯', years: '1938、1950、1962、1974、1986、1998、2010、2022',
-                mainStar: '龍德',
-                statusText: '平穩（紫微天喜高照）', statusClass: 'tag-noble', isFanTaiSui: false,
+                mainStar: '龍德', isFan: false,
+                statusText: '平穩（紫微天喜高照）', statusClass: 'tag-noble',
                 goodStars: ['龍德', '紫微', '天喜'],
                 badStars: ['暴敗'],
                 fortune: '伴隨紫微、天喜、暴敗。雙大吉星與喜星高照，貴人運強、利婚嫁喜慶或事業突破，但順境中忌得意忘形。',
@@ -2225,8 +2219,8 @@
             },
             '兔': {
                 branch: '卯兔', emoji: '🐰', years: '1939、1951、1963、1975、1987、1999、2011、2023',
-                mainStar: '白虎',
-                statusText: '三合太歲（亥卯未・祭白虎）', statusClass: 'tag-warn', isFanTaiSui: false,
+                mainStar: '白虎', isFan: false,
+                statusText: '三合太歲（亥卯未・祭白虎）', statusClass: 'tag-warn',
                 goodStars: ['將星', '金匱'],
                 badStars: ['白虎', '血刃', '浮沉'],
                 fortune: '伴隨將星、金匱、血刃、浮沉。權責提升、利於存錢理財與合作；白虎與血刃主意外跌撞或金屬小傷，注意交通安全。',
@@ -2237,8 +2231,8 @@
             },
             '龍': {
                 branch: '辰龍', emoji: '🐲', years: '1940、1952、1964、1976、1988、2000、2012、2024',
-                mainStar: '福德',
-                statusText: '平穩（天德福星高照）', statusClass: 'tag-noble', isFanTaiSui: false,
+                mainStar: '福德', isFan: false,
+                statusText: '平穩（天德福星高照）', statusClass: 'tag-noble',
                 goodStars: ['福德', '天德', '福星'],
                 badStars: ['卷舌', '絞煞'],
                 fortune: '伴隨天德、福星、卷舌、絞煞。福星高照、整體順遂，唯一破口在口舌是非，謹言慎行即可。',
@@ -2249,8 +2243,8 @@
             },
             '蛇': {
                 branch: '巳蛇', emoji: '🐍', years: '1941、1953、1965、1977、1989、2001、2013、2025',
-                mainStar: '天狗',
-                statusText: '平穩（驛馬八座・祭天狗）', statusClass: 'tag-warn', isFanTaiSui: false,
+                mainStar: '天狗', isFan: false,
+                statusText: '平穩（驛馬八座・祭天狗）', statusClass: 'tag-warn',
                 goodStars: ['驛馬', '八座'],
                 badStars: ['天狗', '吊客'],
                 fortune: '伴隨驛馬、八座、吊客。利於外出發展、出差或調動；天狗與吊客提醒出門在外注意行車安全與隨身財物。',
@@ -2261,8 +2255,8 @@
             },
             '馬': {
                 branch: '午馬', emoji: '🐴', years: '1942、1954、1966、1978、1990、2002、2014、2026',
-                mainStar: '病符',
-                statusText: '六合太歲（午未合・制病符）', statusClass: 'tag-noble', isFanTaiSui: false,
+                mainStar: '病符', isFan: false,
+                statusText: '六合太歲（午未合・制病符）', statusClass: 'tag-noble',
                 goodStars: ['祿神（丁年祿在午）', '陌越'],
                 badStars: ['病符'],
                 fortune: '伴隨祿神（丁年祿在午）、陌越。走過前一年本命年後運勢大幅回升，財祿與合作順暢，唯須注意過勞與舊疾復發。',
@@ -2285,7 +2279,7 @@
 
         const ZODIAC_OPTIONS_HTML = `
             <option value="">-- 請選擇本命生肖 --</option>
-            <option value="羊" selected>未羊（主星：太歲｜值太歲・本命年）</option>
+            <option value="羊">未羊（主星：太歲｜值太歲・本命年）</option>
             <option value="猴">申猴（主星：太陽｜平穩・太陽紅鸞）</option>
             <option value="雞">酉雞（主星：喪門｜平穩・文昌貴人）</option>
             <option value="狗">戌狗（主星：太陰｜刑太歲・破太歲）</option>
@@ -2298,6 +2292,79 @@
             <option value="蛇">巳蛇（主星：天狗｜平穩・祭天狗）</option>
             <option value="馬">午馬（主星：病符｜六合太歲・制病符）</option>
         `;
+
+        /* =====================================================================
+           4. 結構化出生年月日與時辰選單產生器（杜絕試算表日期格式混亂）
+           ===================================================================== */
+        const LUNAR_MONTH_NAMES = ['', '正月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '臘月'];
+        const LUNAR_DAY_NAMES = [
+            '', '初一', '初二', '初三', '初四', '初五', '初六', '初七', '初八', '初九', '初十',
+            '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十',
+            '廿一', '廿二', '廿三', '廿四', '廿五', '廿六', '廿七', '廿八', '廿九', '三十'
+        ];
+        const SHICHEN_LIST = [
+            '吉時（不詳）',
+            '子時 (23:00-01:00)',
+            '丑時 (01:00-03:00)',
+            '寅時 (03:00-05:00)',
+            '卯時 (05:00-07:00)',
+            '辰時 (07:00-09:00)',
+            '巳時 (09:00-11:00)',
+            '午時 (11:00-13:00)',
+            '未時 (13:00-15:00)',
+            '申時 (15:00-17:00)',
+            '酉時 (17:00-19:00)',
+            '戌時 (19:00-21:00)',
+            '亥時 (21:00-23:00)'
+        ];
+
+        function buildBirthYearOptionsHtml() {
+            let html = '<option value="">出生年 *</option>';
+            for (let ad = 2027; ad >= 1920; ad--) {
+                const roc = ad - 1911;
+                html += `<option value="${ad}">民國${roc}年 (${ad})</option>`;
+            }
+            return html;
+        }
+
+        function buildBirthMonthOptionsHtml(calType) {
+            let html = '<option value="">月份 *</option>';
+            for (let m = 1; m <= 12; m++) {
+                const label = calType === '國曆' ? `${m}月` : LUNAR_MONTH_NAMES[m];
+                html += `<option value="${m}">${label}</option>`;
+            }
+            return html;
+        }
+
+        function buildBirthDayOptionsHtml(calType) {
+            let html = '<option value="">日期 *</option>';
+            const maxDay = calType === '國曆' ? 31 : 30;
+            for (let d = 1; d <= maxDay; d++) {
+                const label = calType === '國曆' ? `${d}日` : LUNAR_DAY_NAMES[d];
+                html += `<option value="${d}">${label}</option>`;
+            }
+            return html;
+        }
+
+        function buildBirthHourOptionsHtml() {
+            return SHICHEN_LIST.map(s => `<option value="${s}">${s}</option>`).join('');
+        }
+
+        const BIRTH_YEAR_OPTIONS_HTML = buildBirthYearOptionsHtml();
+        const BIRTH_HOUR_OPTIONS_HTML = buildBirthHourOptionsHtml();
+
+        function formatMemberBirthString(m) {
+            if (!m.birthYear || !m.birthMonth || !m.birthDay) return '';
+            const ad = parseInt(m.birthYear, 10);
+            const roc = ad - 1911;
+            const mon = parseInt(m.birthMonth, 10);
+            const day = parseInt(m.birthDay, 10);
+            const cal = m.birthCal || '農曆';
+            const monStr = cal === '國曆' ? `${mon}月` : LUNAR_MONTH_NAMES[mon];
+            const dayStr = cal === '國曆' ? `${day}日` : LUNAR_DAY_NAMES[day];
+            const hourStr = m.birthHour || '吉時（不詳）';
+            return `${cal} 民國${roc}年(${ad}) ${monStr}${dayStr} ${hourStr}`;
+        }
 
         const ZODIAC_ORDER = ['鼠', '牛', '虎', '兔', '龍', '蛇', '馬', '羊', '猴', '雞', '狗', '豬'];
         const HEAVENLY_STEMS = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
@@ -2315,7 +2382,7 @@
         let lastOrderSummary = null;
 
         /* =====================================================================
-           4. 初始化
+           5. 初始化
            ===================================================================== */
         document.addEventListener('DOMContentLoaded', () => {
             selectZodiac('羊');
@@ -2335,7 +2402,7 @@
         }
 
         /* =====================================================================
-           5. 前後台即時庫存聯動 (讀取剩餘盞數、防超額、自動釋出解鎖)
+           6. 前後台即時庫存聯動
            ===================================================================== */
         async function fetchLiveInventory(isManual = false) {
             const statusTextEl = document.getElementById('invSyncStatusText');
@@ -2381,13 +2448,13 @@
                 }
             } catch (err) {
                 if (connBadgeEl) {
-                    connBadgeEl.textContent = '🟡 使用標準配額（雲端連線中）';
+                    connBadgeEl.textContent = '🟡 顯示目前可登記餘額';
                     connBadgeEl.style.background = '#FFF8E6';
                     connBadgeEl.style.borderColor = '#E5C16C';
                     connBadgeEl.style.color = '#7A520A';
                 }
                 if (statusTextEl) {
-                    statusTextEl.innerHTML = 'ℹ️ 目前顯示本寺即時可登記燈座餘額';
+                    statusTextEl.innerHTML = 'ℹ️ 已載入本寺七大聖燈目前可登記餘額';
                 }
                 if (isManual) showToast('已重新整理燈座顯示狀態');
             } finally {
@@ -2477,7 +2544,7 @@
         }
 
         /* =====================================================================
-           6. 原生 Web Audio API 寺院頌缽鐘聲
+           7. 原生 Web Audio API 寺院頌缽鐘聲
            ===================================================================== */
         function toggleAudio() {
             soundEnabled = !soundEnabled;
@@ -2525,7 +2592,7 @@
         }
 
         /* =====================================================================
-           7. 出生年份換算與 12 生肖查詢互動
+           8. 出生年份換算與 12 生肖查詢互動
            ===================================================================== */
         function setEra(era) {
             currentEra = era;
@@ -2543,8 +2610,8 @@
                 return;
             }
             const adYear = currentEra === 'AD' ? raw : raw + 1911;
-            if (adYear < 1912 || adYear > 2027) {
-                showToast(currentEra === 'AD' ? '請輸入 1912 至 2027 之間的西元年' : '請輸入民國 1 至 116 年之間的年份');
+            if (adYear < 1920 || adYear > 2027) {
+                showToast(currentEra === 'AD' ? '請輸入 1920 至 2027 之間的西元年' : '請輸入民國 9 至 116 年之間的年份');
                 return;
             }
 
@@ -2555,17 +2622,18 @@
             const rocYear = adYear - 1911;
 
             document.getElementById('converterResultHint').innerHTML =
-                `✅ 換算結果：西元 <strong>${adYear}</strong> 年（民國 <strong>${rocYear}</strong> 年）為歲次 <strong>${stem}${branch}${zodiac}年</strong>，已自動切換下方診斷卡並帶入第 1 位祈福人！`;
+                `✅ 換算結果：西元 <strong>${adYear}</strong> 年（民國 <strong>${rocYear}</strong> 年）為歲次 <strong>${stem}${branch}${zodiac}年</strong>，已自動帶入第 1 位祈福人出生年！`;
 
             selectZodiac(zodiac);
             if (membersList.length > 0) {
                 const m0 = membersList[0];
                 m0.zodiac = zodiac;
-                m0.birth = `民國${rocYear}年（西元${adYear}年・${stem}${branch}年）`;
+                m0.birthYear = String(adYear);
                 const zSel = document.getElementById(`mZodiac-${m0.uid}`);
-                const bInp = document.getElementById(`mBirth-${m0.uid}`);
+                const ySel = document.getElementById(`mBirthYear-${m0.uid}`);
                 if (zSel) zSel.value = zodiac;
-                if (bInp) bInp.value = m0.birth;
+                if (ySel) ySel.value = String(adYear);
+                updateMemberBirthPreview(m0.uid);
             }
             showToast(`已查詢：民國${rocYear}年屬「${zodiac}」`);
         }
@@ -2575,48 +2643,34 @@
             const info = ZODIAC_DATA[zodiac];
             if (!info) return;
 
-            document.querySelectorAll('.zodiac-btn').forEach(btn => {
+            document.querySelectorAll('#zodiacGrid .zodiac-btn').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.zodiac === zodiac);
             });
 
             const detailPanel = document.getElementById('zodiacDetailPanel');
             if (detailPanel) {
-                detailPanel.classList.toggle('is-fan-taisui', Boolean(info.isFanTaiSui));
+                detailPanel.classList.toggle('is-fan-taisui', Boolean(info.isFan));
             }
 
-            const zdEmoji = document.getElementById('zdEmoji');
-            const zdTitle = document.getElementById('zdTitle');
-            const zdYears = document.getElementById('zdYears');
-            const zdMainStar = document.getElementById('zdMainStar');
+            document.getElementById('zdEmoji').textContent = info.emoji;
+            document.getElementById('zdTitle').textContent = `${info.branch}｜2027 丁未年流年運勢`;
+            document.getElementById('zdYears').textContent = `出生年份：${info.years}`;
+            document.getElementById('zdMainStar').textContent = `歲君十二神：${info.mainStar}`;
+
             const badge = document.getElementById('zdBadge');
+            badge.textContent = info.statusText;
+            badge.className = `zd-status-badge ${info.statusClass}`;
+
             const starsBox = document.getElementById('zdStarsBox');
-            const zdFortune = document.getElementById('zdFortune');
-            const zdAdvice = document.getElementById('zdAdvice');
-            const zdZhihua = document.getElementById('zdZhihua');
-            const zdRecText = document.getElementById('zdRecText');
-            const btnApplyText = document.getElementById('btnApplyZodiacText');
+            const goodHtml = (info.goodStars || []).map(s => `<span class="star-chip-auspicious">吉星・${s}</span>`).join('');
+            const badHtml = (info.badStars || []).map(s => `<span class="star-chip-inauspicious">神煞・${s}</span>`).join('');
+            starsBox.innerHTML = `<span class="zd-stars-label">✨ 伴隨吉凶神煞：</span>${goodHtml}${badHtml}`;
 
-            if (zdEmoji) zdEmoji.textContent = info.emoji;
-            if (zdTitle) zdTitle.textContent = `${info.branch}｜2027 丁未年流年運勢`;
-            if (zdYears) zdYears.textContent = `出生年份：${info.years}`;
-            if (zdMainStar) zdMainStar.textContent = `歲君十二神：${info.mainStar}`;
-
-            if (badge) {
-                badge.textContent = info.statusText;
-                badge.className = `zd-status-badge ${info.statusClass}`;
-            }
-
-            if (starsBox) {
-                const goodHtml = (info.goodStars || []).map(s => `<span class="star-chip-auspicious">吉星・${s}</span>`).join('');
-                const badHtml = (info.badStars || []).map(s => `<span class="star-chip-inauspicious">神煞・${s}</span>`).join('');
-                starsBox.innerHTML = `<span class="zd-stars-label">✨ 伴隨吉凶神煞：</span>${goodHtml}${badHtml}`;
-            }
-
-            if (zdFortune) zdFortune.innerHTML = `<strong>【流年核心提醒】</strong>${info.fortune}`;
-            if (zdAdvice) zdAdvice.innerHTML = `<strong>【民間制化與紫蓮寺點燈建議】</strong>${info.advice}`;
-            if (zdZhihua) zdZhihua.innerHTML = `🛡️ 民俗制化重點：<strong>${info.zhihua}</strong>`;
-            if (zdRecText) zdRecText.innerHTML = `🪔 推薦聖燈：<strong>${info.recLabel}</strong>`;
-            if (btnApplyText) btnApplyText.textContent = `將推薦聖燈帶入第 1 位祈福人（自動選取${info.recLabel}）`;
+            document.getElementById('zdFortune').innerHTML = `<strong>【流年核心提醒】</strong>${info.fortune}`;
+            document.getElementById('zdAdvice').innerHTML = `<strong>【民間制化與紫蓮寺點燈建議】</strong>${info.advice}`;
+            document.getElementById('zdZhihua').innerHTML = `🛡️ 民俗制化重點：<strong>${info.zhihua}</strong>`;
+            document.getElementById('zdRecText').innerHTML = `🪔 推薦聖燈：<strong>${info.recLabel}</strong>`;
+            document.getElementById('btnApplyZodiacText').textContent = `將推薦聖燈帶入第 1 位祈福人（自動選取${info.recLabel}）`;
 
             if (membersList.length > 0) {
                 membersList[0].zodiac = zodiac;
@@ -2662,7 +2716,7 @@
         }
 
         /* =====================================================================
-           8. 家庭多人祈福人管理與獨立聖燈選擇（每人每燈限點 1 盞・主燈帶副燈）
+           9. 家庭多人祈福人管理與獨立聖燈選擇
            ===================================================================== */
         function addFamilyMember(isInitial = false) {
             if (membersList.length >= 15) {
@@ -2674,12 +2728,22 @@
                 return;
             }
 
+            // 若已有第 1 位成員填寫地址，新增家庭成員時自動帶入同戶地址方便修改
+            const defaultAddr = (!isInitial && membersList.length > 0 && membersList[0].address.trim())
+                ? membersList[0].address.trim()
+                : '';
+
             const uid = nextMemberUid++;
             membersList.push({
                 uid,
                 name: '',
                 zodiac: isInitial ? selectedZodiac : '羊',
-                birth: '',
+                birthCal: '農曆',
+                birthYear: '',
+                birthMonth: '',
+                birthDay: '',
+                birthHour: '吉時（不詳）',
+                address: defaultAddr,
                 wish: '祈願丁未年闔家平安康泰，元辰光彩，消災解厄，事業財運皆順遂。',
                 lamps: {
                     guangming: 0,
@@ -2712,8 +2776,36 @@
             const m = membersList.find(item => item.uid === uid);
             if (m) {
                 m[field] = value;
+                if (field === 'birthCal') {
+                    const mSel = document.getElementById(`mBirthMonth-${uid}`);
+                    const dSel = document.getElementById(`mBirthDay-${uid}`);
+                    if (mSel) {
+                        mSel.innerHTML = buildBirthMonthOptionsHtml(value);
+                        mSel.value = m.birthMonth;
+                    }
+                    if (dSel) {
+                        if (value === '農曆' && parseInt(m.birthDay, 10) > 30) {
+                            m.birthDay = '30';
+                        }
+                        dSel.innerHTML = buildBirthDayOptionsHtml(value);
+                        dSel.value = m.birthDay;
+                    }
+                }
+                if (field.startsWith('birth')) {
+                    updateMemberBirthPreview(uid);
+                }
                 updateHouseholdGrandSummary();
             }
+        }
+
+        function updateMemberBirthPreview(uid) {
+            const m = membersList.find(item => item.uid === uid);
+            const previewEl = document.getElementById(`mBirthPreview-${uid}`);
+            if (!m || !previewEl) return;
+            const formatted = formatMemberBirthString(m);
+            previewEl.innerHTML = formatted
+                ? `🗓️ 疏文登錄生辰：<strong>${escapeHtml(formatted)}</strong>`
+                : `💡 請依序選擇歷別（農曆／國曆）、出生年、月、日與時辰`;
         }
 
         function setMemberWish(uid, text) {
@@ -2891,6 +2983,8 @@
                     `;
                 }).join('');
 
+                const formattedBirth = formatMemberBirthString(m);
+
                 return `
                     <div class="member-card" id="memberCard-${m.uid}">
                         <div class="member-card-header">
@@ -2914,9 +3008,40 @@
                                 </select>
                             </div>
 
+                            <!-- 出生年月日與時辰（標準化下拉選單，避免試算表日期格式混亂） -->
                             <div class="form-group form-full">
-                                <label class="form-label" for="mBirth-${m.uid}">農曆生辰／出生年 <span class="req">*</span></label>
-                                <input type="text" id="mBirth-${m.uid}" class="form-control" placeholder="例如：民國80年農曆八月十五吉時" value="${escapeHtml(m.birth)}" oninput="updateMemberField(${m.uid}, 'birth', this.value)" required>
+                                <label class="form-label" for="mBirthYear-${m.uid}">出生年月日與時辰（疏文登錄） <span class="req">*</span></label>
+                                <div class="birth-picker-wrapper">
+                                    <div class="birth-picker-row">
+                                        <select id="mBirthCal-${m.uid}" class="form-control" onchange="updateMemberField(${m.uid}, 'birthCal', this.value)">
+                                            <option value="農曆">農曆</option>
+                                            <option value="國曆">國曆</option>
+                                        </select>
+                                        <select id="mBirthYear-${m.uid}" class="form-control" onchange="updateMemberField(${m.uid}, 'birthYear', this.value)" required>
+                                            ${BIRTH_YEAR_OPTIONS_HTML}
+                                        </select>
+                                    </div>
+                                    <div class="birth-picker-subrow">
+                                        <select id="mBirthMonth-${m.uid}" class="form-control" onchange="updateMemberField(${m.uid}, 'birthMonth', this.value)" required>
+                                            ${buildBirthMonthOptionsHtml(m.birthCal || '農曆')}
+                                        </select>
+                                        <select id="mBirthDay-${m.uid}" class="form-control" onchange="updateMemberField(${m.uid}, 'birthDay', this.value)" required>
+                                            ${buildBirthDayOptionsHtml(m.birthCal || '農曆')}
+                                        </select>
+                                        <select id="mBirthHour-${m.uid}" class="form-control" onchange="updateMemberField(${m.uid}, 'birthHour', this.value)">
+                                            ${BIRTH_HOUR_OPTIONS_HTML}
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="birth-preview-pill" id="mBirthPreview-${m.uid}">
+                                    ${formattedBirth ? `🗓️ 疏文登錄生辰：<strong>${escapeHtml(formattedBirth)}</strong>` : '💡 請依序選擇歷別（農曆／國曆）、出生年、月、日與時辰'}
+                                </div>
+                            </div>
+
+                            <!-- 居住地址（移至出生年月日正下方並設為必填） -->
+                            <div class="form-group form-full">
+                                <label class="form-label" for="mAddress-${m.uid}">居住地址（疏文登錄） <span class="req">*</span></label>
+                                <input type="text" id="mAddress-${m.uid}" class="form-control" placeholder="請填寫完整縣市鄉鎮區街道門牌地址" value="${escapeHtml(m.address)}" oninput="updateMemberField(${m.uid}, 'address', this.value)" required>
                             </div>
 
                             <div class="form-group form-full">
@@ -2932,21 +3057,20 @@
                             </div>
                         </div>
 
-                        <!-- 專屬七大祈福聖燈選擇區（每人每燈限點 1 盞） -->
+                        <!-- 專屬七大祈福聖燈選擇區 -->
                         <div class="member-lamps-box">
                             <div class="member-lamps-top-bar">
                                 <span class="member-lamps-title">🪔 七大祈福聖燈選擇區（每人每燈限點 1 盞，先點光明燈解鎖副燈）：</span>
                                 <button type="button" class="btn-member-taisui" onclick="applyMemberTaiSuiCombo(${m.uid})" ${mainSoldOut ? 'disabled' : ''}>⚡ 一鍵點亮【光明燈＋太歲燈】($1,600)</button>
                             </div>
 
-                            <!-- 主燈：光明燈 -->
                             <div class="main-lamp-card ${mainSelected ? 'lit' : (mainSoldOut ? 'soldout' : '')}">
                                 <div class="lamp-info-top" style="flex:1; min-width:200px;">
                                     <div class="lamp-icon-badge">🪔</div>
                                     <div>
                                         <div class="lamp-title-row">
                                             <span class="lamp-name serif">光明燈（主燈領航・限點 1 盞）</span>
-                                            <span class="lamp-price-tag"> NT$ 800</span>
+                                            <span class="lamp-price-tag">結緣金 NT$ 800</span>
                                             ${mainStockBadge}
                                         </div>
                                         <p class="lamp-desc">照亮前途、元辰光彩、智慧增長，點亮後立即解鎖下方六大副燈。</p>
@@ -2957,12 +3081,10 @@
                                 </button>
                             </div>
 
-                            <!-- 六大副燈 -->
                             <div class="sub-lamps-grid">
                                 ${subLampsHtml}
                             </div>
 
-                            <!-- 個人點燈小計 -->
                             <div class="member-subtotal-bar">
                                 <span>${personParts.length > 0 ? `已點聖燈：<strong>${personParts.join('、')}</strong>` : '尚未選擇聖燈（請先點亮主燈光明燈）'}</span>
                                 <span>小計：<strong>${personCount}</strong> 盞 ／ 點燈費用 <strong>NT$ ${personAmount.toLocaleString()}</strong></span>
@@ -2974,7 +3096,18 @@
 
             membersList.forEach(m => {
                 const zSel = document.getElementById(`mZodiac-${m.uid}`);
+                const calSel = document.getElementById(`mBirthCal-${m.uid}`);
+                const ySel = document.getElementById(`mBirthYear-${m.uid}`);
+                const monSel = document.getElementById(`mBirthMonth-${m.uid}`);
+                const daySel = document.getElementById(`mBirthDay-${m.uid}`);
+                const hrSel = document.getElementById(`mBirthHour-${m.uid}`);
+
                 if (zSel) zSel.value = m.zodiac || '';
+                if (calSel) calSel.value = m.birthCal || '農曆';
+                if (ySel) ySel.value = m.birthYear || '';
+                if (monSel) monSel.value = m.birthMonth || '';
+                if (daySel) daySel.value = m.birthDay || '';
+                if (hrSel) hrSel.value = m.birthHour || '吉時（不詳）';
             });
 
             updateHouseholdGrandSummary();
@@ -3014,7 +3147,7 @@
         }
 
         /* =====================================================================
-           9. 統一聯絡資訊控制與送出多筆家庭報名
+           10. 統一聯絡資訊控制與送出多筆家庭報名
            ===================================================================== */
         function toggleCashPay() {
             const isCash = document.getElementById('chkCashPay').checked;
@@ -3051,9 +3184,27 @@
                     if (el) el.focus();
                     return;
                 }
-                if (!m.birth.trim()) {
-                    showToast(`請填寫「${m.name}」的農曆生辰／出生年`);
-                    const el = document.getElementById(`mBirth-${m.uid}`);
+                if (!m.birthYear) {
+                    showToast(`請選擇「${m.name}」的出生年份`);
+                    const el = document.getElementById(`mBirthYear-${m.uid}`);
+                    if (el) el.focus();
+                    return;
+                }
+                if (!m.birthMonth) {
+                    showToast(`請選擇「${m.name}」的出生月份`);
+                    const el = document.getElementById(`mBirthMonth-${m.uid}`);
+                    if (el) el.focus();
+                    return;
+                }
+                if (!m.birthDay) {
+                    showToast(`請選擇「${m.name}」的出生日期`);
+                    const el = document.getElementById(`mBirthDay-${m.uid}`);
+                    if (el) el.focus();
+                    return;
+                }
+                if (!m.address.trim()) {
+                    showToast(`請填寫「${m.name}」的居住地址（必填）`);
+                    const el = document.getElementById(`mAddress-${m.uid}`);
                     if (el) el.focus();
                     return;
                 }
@@ -3066,7 +3217,6 @@
             }
 
             const phone = document.getElementById('inputPhone').value.trim();
-            const address = document.getElementById('inputAddress').value.trim() || '台灣省善信吉居';
             const isCash = document.getElementById('chkCashPay').checked;
             const last5 = isCash ? '現場現金繳納' : document.getElementById('inputLast5').value.trim();
 
@@ -3114,6 +3264,8 @@
 
                 const mAmount = mCount * LAMP_PRICE;
                 grandTotalCount += mCount;
+                const cleanBirth = formatMemberBirthString(m);
+                const cleanAddress = m.address.trim();
 
                 const payload = {
                     orderId: subOrderId,
@@ -3121,8 +3273,8 @@
                     name: m.name.trim(),
                     phone,
                     zodiac: m.zodiac,
-                    birth: m.birth.trim(),
-                    address,
+                    birth: cleanBirth,
+                    address: cleanAddress,
                     guangming: m.lamps.guangming > 0 ? 1 : 0,
                     taisui: m.lamps.taisui > 0 ? 1 : 0,
                     zhihui: m.lamps.zhihui > 0 ? 1 : 0,
@@ -3142,11 +3294,13 @@
                     `【第 ${idx + 1} 位】${payload.name}（屬${payload.zodiac}）\n` +
                     `  單號：${subOrderId}\n` +
                     `  生辰：${payload.birth}\n` +
-                    `  聖燈：${payload.mLampSummary}（${mCount}盞 /  NT$ ${mAmount.toLocaleString()}）`
+                    `  地址：${payload.address}\n` +
+                    `  聖燈：${payload.mLampSummary}（${mCount}盞 / 結緣金 NT$ ${mAmount.toLocaleString()}）`
                 );
             });
 
             const grandTotalAmount = grandTotalCount * LAMP_PRICE;
+            const primaryAddress = memberPayloads[0] ? memberPayloads[0].address : '';
 
             let cloudSynced = false;
             try {
@@ -3175,7 +3329,7 @@
                     baseOrderId,
                     timestamp,
                     phone,
-                    address,
+                    address: primaryAddress,
                     last5,
                     grandTotalCount,
                     grandTotalAmount,
@@ -3194,7 +3348,7 @@
                     baseOrderId,
                     timestamp,
                     phone,
-                    address,
+                    address: primaryAddress,
                     last5,
                     grandTotalCount,
                     grandTotalAmount,
@@ -3246,12 +3400,11 @@
                 `訂單編號：${ctx.baseOrderId}（共 ${ctx.memberPayloads.length} 位祈福人）`,
                 `報名時間：${ctx.timestamp}`,
                 `聯絡電話：${ctx.phone}`,
-                `居住地址：${ctx.address}`,
                 `--------------------`,
                 ...ctx.receiptMemberBlocks,
                 `--------------------`,
                 `全戶總盞數：${ctx.grandTotalCount} 盞`,
-                `總計：NT$ ${ctx.grandTotalAmount.toLocaleString()} 元`,
+                `結緣金總計：NT$ ${ctx.grandTotalAmount.toLocaleString()} 元`,
                 `匯款對帳：${ctx.last5}`
             ].join('\n');
 
@@ -3271,7 +3424,7 @@
         }
 
         /* =====================================================================
-           10. LINE 一鍵複製傳送 + 原生 HTML5 Canvas 高清祈福疏文圖卡
+           11. LINE 一鍵複製傳送 + 原生 HTML5 Canvas 高清祈福疏文圖卡
            ===================================================================== */
         function copyAndOpenTempleLine() {
             if (!lastGeneratedReceiptText) return;
@@ -3285,20 +3438,18 @@
             if (!lastOrderSummary) return;
             const d = lastOrderSummary;
 
-            const extraHeight = Math.max(0, (d.members.length - 1) * 92);
+            const extraHeight = Math.max(0, (d.members.length - 1) * 112);
             const canvasWidth = 800;
-            const canvasHeight = 1080 + extraHeight;
+            const canvasHeight = 1100 + extraHeight;
 
             const canvas = document.createElement('canvas');
             canvas.width = canvasWidth;
             canvas.height = canvasHeight;
             const ctx = canvas.getContext('2d');
 
-            // 宣紙底紋
             ctx.fillStyle = '#FAF6EE';
             ctx.fillRect(0, 0, canvasWidth, canvasHeight);
 
-            // 紫金雙框
             ctx.strokeStyle = '#5B3A66';
             ctx.lineWidth = 10;
             ctx.strokeRect(28, 28, canvasWidth - 56, canvasHeight - 56);
@@ -3307,7 +3458,6 @@
             ctx.lineWidth = 3;
             ctx.strokeRect(46, 46, canvasWidth - 92, canvasHeight - 92);
 
-            // 頂部紫金匾額
             ctx.fillStyle = '#43264E';
             ctx.fillRect(46, 46, canvasWidth - 92, 150);
 
@@ -3349,7 +3499,7 @@
             ctx.fillText(d.address.length > 25 ? d.address.slice(0, 25) + '...' : d.address, 205, curY);
 
             curY += 30;
-            const boxHeight = 140 + (d.members.length * 88);
+            const boxHeight = 140 + (d.members.length * 108);
             ctx.fillStyle = '#F3ECE0';
             ctx.fillRect(80, curY, 640, boxHeight);
             ctx.strokeStyle = '#C59B49';
@@ -3368,21 +3518,26 @@
 
                 ctx.fillStyle = '#5B3A66';
                 ctx.font = 'bold 18px sans-serif';
-                ctx.fillText(`   恭點：${m.mLampSummary}（${m.mCount} 盞）`, 105, listY + 30);
+                ctx.fillText(`   恭點：${m.mLampSummary}（${m.mCount} 盞）`, 105, listY + 28);
+
+                ctx.fillStyle = '#695B53';
+                ctx.font = '16px sans-serif';
+                const addrShort = m.address.length > 30 ? m.address.slice(0, 30) + '...' : m.address;
+                ctx.fillText(`   地址：${addrShort}`, 105, listY + 52);
 
                 ctx.strokeStyle = 'rgba(197, 155, 73, 0.45)';
                 ctx.lineWidth = 1;
                 ctx.beginPath();
-                ctx.moveTo(105, listY + 46);
-                ctx.lineTo(695, listY + 46);
+                ctx.moveTo(105, listY + 68);
+                ctx.lineTo(695, listY + 68);
                 ctx.stroke();
 
-                listY += 84;
+                listY += 104;
             });
 
             ctx.fillStyle = '#A83226';
             ctx.font = 'bold 22px sans-serif';
-            ctx.fillText(`全戶共計 ${d.grandTotalCount} 盞｜總計：NT$ ${d.grandTotalAmount.toLocaleString()} 元`, 105, curY + boxHeight - 24);
+            ctx.fillText(`全戶共計 ${d.grandTotalCount} 盞｜結緣金總計：NT$ ${d.grandTotalAmount.toLocaleString()} 元`, 105, curY + boxHeight - 24);
 
             curY += boxHeight + 42;
             ctx.fillStyle = '#43264E';
@@ -3396,7 +3551,6 @@
             curY += 32;
             ctx.fillText('丁未年元辰光彩、消災解厄、身心康泰、事業財運皆亨通！', 95, curY);
 
-            // 硃砂廟印
             const stampX = 565;
             const stampY = canvasHeight - 205;
             ctx.strokeStyle = '#B8291E';
