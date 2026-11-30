@@ -4,12 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>西方直轄無極紫蓮寺｜2027 丁未羊年 12生肖查詢與家庭多人線上點燈祈福</title>
-        <meta property="og:type" content="website" />
+    <meta property="og:type" content="website" />
     <meta property="og:site_name" content="西方直轄無極紫蓮寺" />
     <meta property="og:title" content="西方直轄無極紫蓮寺｜2027 丁未羊年・12生肖安太歲與線上點燈祈福" />
     <meta property="og:description" content="歲次丁未年（值年太歲繆丙大將軍），提供12生肖流年神煞查詢與七大祈福聖燈（光明、太歲、消災、元辰、智慧、藥師、財神）線上登記。" />
     <meta property="og:url" content="https://a90141561415.github.io/BRIGHT/" />
     <meta property="og:image" content="https://a90141561415.github.io/BRIGHT/banner.jpg" />
+    <meta property="og:image:secure_url" content="https://a90141561415.github.io/BRIGHT/banner.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -748,54 +752,11 @@
         }
 
         /* =====================================================================
-           6. 區塊二：七大聖燈即時庫存看板 & 家庭多人一次登記
+           6. 區塊二：七大聖燈 ＆ 家庭多人一次登記
            ===================================================================== */
-        .inventory-status-bar {
-            background: linear-gradient(to right, #F8F3FA, #FCF8EE);
-            border: 1.5px solid #D9C6E0;
-            border-radius: var(--radius-md);
-            padding: 15px;
-            margin-bottom: 22px;
-        }
-
-        .inv-bar-top {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-
-        .inv-bar-title {
-            font-size: 14.5px;
-            font-weight: 800;
-            color: var(--purple-deep);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .inv-bar-actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .inv-conn-badge {
-            font-size: 12px;
-            font-weight: 700;
-            padding: 4px 11px;
-            border-radius: 999px;
-            background: #FFF8E6;
-            border: 1px solid #E5C16C;
-            color: #7A520A;
-        }
-
         .btn-refresh-inv {
-            padding: 6px 13px;
-            border-radius: 999px;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
             border: 1.5px solid var(--purple-main);
             background: #FFFFFF;
             color: var(--purple-main);
@@ -808,78 +769,13 @@
             transition: all 0.2s;
         }
 
-        .btn-refresh-inv:hover {
+        .btn-refresh-inv:hover:not(:disabled) {
             background: var(--purple-light);
         }
 
-        .inv-pills-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
-        }
-
-        @media (min-width: 640px) {
-            .inv-pills-grid {
-                grid-template-columns: repeat(4, 1fr);
-            }
-        }
-
-        @media (min-width: 920px) {
-            .inv-pills-grid {
-                grid-template-columns: repeat(7, 1fr);
-            }
-        }
-
-        .inv-pill-item {
-            background: #FFFFFF;
-            border: 1.5px solid var(--border-light);
-            border-radius: var(--radius-sm);
-            padding: 8px 6px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
-        }
-
-        .inv-pill-item.low {
-            border-color: #E08E45;
-            background: #FFF9F0;
-        }
-
-        .inv-pill-item.soldout {
-            border-color: #E2A9A3;
-            background: #FFF2F0;
-        }
-
-        .inv-pill-name {
-            font-size: 12.5px;
-            font-weight: 800;
-            color: var(--ink-dark);
-        }
-
-        .inv-pill-count {
-            font-size: 12px;
-            font-weight: 800;
-            color: #0B7A37;
-        }
-
-        .inv-pill-item.low .inv-pill-count {
-            color: #C85A17;
-        }
-
-        .inv-pill-item.soldout .inv-pill-count {
-            color: var(--red-cinnabar);
-        }
-
-        .inv-sync-note {
-            margin-top: 9px;
-            font-size: 12px;
-            color: var(--ink-muted);
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            gap: 4px;
+        .btn-refresh-inv:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
         }
 
         .soldout-global-banner {
@@ -1101,6 +997,13 @@
             font-size: 14px;
             font-weight: 800;
             color: var(--purple-deep);
+        }
+
+        .member-lamps-top-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
         }
 
         .btn-member-taisui {
@@ -1798,7 +1701,7 @@
                 </div>
             </div>
 
-            <!-- 12生肖快捷按鈕網格（無上方文字圖例條，犯太歲四大生肖紅金醒目填色） -->
+            <!-- 12生肖快捷按鈕網格（犯太歲四大生肖紅金醒目填色） -->
             <div class="zodiac-grid" id="zodiacGrid">
                 <button type="button" class="zodiac-btn fan-taisui" data-zodiac="鼠" onclick="selectZodiac('鼠')">
                     <span class="z-emoji">🐭</span>
@@ -1921,38 +1824,19 @@
         </section>
 
         <!-- =====================================================================
-             區塊二：紫蓮寺七大聖燈即時庫存看板 ＆ 家庭多人一次登記
+             區塊二：紫蓮寺七大聖燈 ＆ 家庭多人線上登記
              ===================================================================== -->
         <section id="registrationSection" class="card-box">
             <div class="section-header">
                 <span class="section-tag">每盞結緣金 NT$ 800 ・ 每人每燈限點 1 盞 ・ 支援全戶一次登記</span>
-                <h2 class="section-title serif">紫蓮寺七大聖燈即時庫存 ＆ 家庭多人線上登記</h2>
-                <p class="section-desc">每位祈福人皆需先點亮主燈【光明燈】（1 盞），方可解鎖點選其餘六大副燈（各限 1 盞）；燈座餘額與寺廟後台即時同步</p>
-            </div>
-
-            <!-- 頂部即時庫存看板（僅顯示剩餘數量，不顯示總盞數） -->
-            <div class="inventory-status-bar">
-                <div class="inv-bar-top">
-                    <span class="inv-bar-title">🏮 本寺七大聖燈即時可登記餘額（與後台試算表即時連動）</span>
-                    <div class="inv-bar-actions">
-                        <span id="invConnectionBadge" class="inv-conn-badge">🟡 正在同步庫存...</span>
-                        <button type="button" class="btn-refresh-inv" id="btnRefreshInv" onclick="fetchLiveInventory(true)">
-                            <span>🔄</span>
-                            <span>重新整理最新燈座餘額</span>
-                        </button>
-                    </div>
-                </div>
-                <div class="inv-pills-grid" id="invPillsGrid"></div>
-                <div class="inv-sync-note">
-                    <span id="invSyncStatusText">⏳ 正在連線廟方試算表讀取最新燈座餘額...</span>
-                    <span>若遇未繳費或取消釋出名額，重新整理後將自動解開鎖定</span>
-                </div>
+                <h2 class="section-title serif">紫蓮寺七大聖燈 ＆ 家庭多人線上登記</h2>
+                <p class="section-desc">每位祈福人皆需先點亮主燈【光明燈】（1 盞），方可解鎖點選其餘六大副燈（各限 1 盞）；各燈座剩餘數量與寺廟後台即時同步</p>
             </div>
 
             <!-- 主燈光明燈已額滿全局公告 -->
             <div id="globalMainLampSoldoutBanner" class="soldout-global-banner">
                 <strong>⚠️ 公告：目前本年度主燈【光明燈】燈座已全部登記額滿！</strong><br>
-                因依循古禮需點亮主燈光明燈方可解鎖六大副燈，目前暫停線上新登記；若有信眾逾期未繳費或取消釋出名額，點擊上方「🔄 重新整理最新燈座餘額」即可自動解鎖報名。
+                因依循古禮需點亮主燈光明燈方可解鎖六大副燈，目前暫停線上新登記；若有信眾逾期未繳費或取消釋出名額，點擊下方「🔄 重新整理最新燈座餘額」即可自動解鎖報名。
             </div>
 
             <form id="prayForm" onsubmit="handlePraySubmit(event)" novalidate>
@@ -2109,7 +1993,7 @@
         const LAMP_PRICE = 800;
 
         /* =====================================================================
-           2. 七大聖燈容量與即時庫存狀態（僅顯示剩餘數量，不顯示總盞數）
+           2. 七大聖燈容量與即時庫存狀態（直接顯示於各點燈選項卡片上）
            ===================================================================== */
         const DEFAULT_LAMP_CAPS = {
             guangming: 52,
@@ -2123,6 +2007,7 @@
 
         let lampRemaining = { ...DEFAULT_LAMP_CAPS };
         let lampCaps = { ...DEFAULT_LAMP_CAPS };
+        let isRefreshingInventory = false;
 
         /* =====================================================================
            3. 2027 丁未羊年：12生肖與歲君十二神完整資料庫
@@ -2301,7 +2186,7 @@
         `;
 
         /* =====================================================================
-           4. 結構化出生年月日與時辰選單產生器（杜絕試算表日期格式混亂）
+           4. 結構化出生年月日與時辰選單產生器
            ===================================================================== */
         const LUNAR_MONTH_NAMES = ['', '正月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '臘月'];
         const LUNAR_DAY_NAMES = [
@@ -2393,7 +2278,7 @@
            ===================================================================== */
         document.addEventListener('DOMContentLoaded', () => {
             selectZodiac('羊');
-            renderInventoryStatusBar();
+            updateGlobalMainLampAvailability();
             addFamilyMember(true);
             fetchLiveInventory(false);
         });
@@ -2409,16 +2294,11 @@
         }
 
         /* =====================================================================
-           6. 前後台即時庫存聯動
+           6. 前後台即時庫存聯動（直接更新各點燈選項卡片上的剩餘盞數）
            ===================================================================== */
         async function fetchLiveInventory(isManual = false) {
-            const statusTextEl = document.getElementById('invSyncStatusText');
-            const connBadgeEl = document.getElementById('invConnectionBadge');
-            const refreshBtn = document.getElementById('btnRefreshInv');
-            if (refreshBtn) refreshBtn.disabled = true;
-            if (statusTextEl) {
-                statusTextEl.textContent = '⏳ 正在向紫蓮寺雲端試算表同步最新燈座餘額...';
-            }
+            isRefreshingInventory = true;
+            renderAllMembers();
 
             try {
                 const url = `${SCRIPT_URL}?action=inventory&_t=${Date.now()}`;
@@ -2437,37 +2317,16 @@
                     });
 
                     clampAllMembersToInventory();
-
-                    const now = new Date();
-                    const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
-                    if (connBadgeEl) {
-                        connBadgeEl.textContent = '🟢 庫存已與廟方試算表同步';
-                        connBadgeEl.style.background = '#EDFBF2';
-                        connBadgeEl.style.borderColor = '#8AD9A9';
-                        connBadgeEl.style.color = '#0B7A37';
-                    }
-                    if (statusTextEl) {
-                        statusTextEl.innerHTML = `✅ 已與廟方試算表同步最新燈座餘額（更新時間：${timeStr}）`;
-                    }
-                    if (isManual) showToast('已重新整理最新燈座餘額！');
+                    if (isManual) showToast('已同步廟方試算表最新燈座餘額！');
                 } else {
                     throw new Error('Invalid response');
                 }
             } catch (err) {
-                if (connBadgeEl) {
-                    connBadgeEl.textContent = '🟡 顯示目前可登記餘額';
-                    connBadgeEl.style.background = '#FFF8E6';
-                    connBadgeEl.style.borderColor = '#E5C16C';
-                    connBadgeEl.style.color = '#7A520A';
-                }
-                if (statusTextEl) {
-                    statusTextEl.innerHTML = 'ℹ️ 已載入本寺七大聖燈目前可登記餘額';
-                }
                 if (isManual) showToast('已重新整理燈座顯示狀態');
             } finally {
-                renderInventoryStatusBar();
+                isRefreshingInventory = false;
+                updateGlobalMainLampAvailability();
                 renderAllMembers();
-                if (refreshBtn) refreshBtn.disabled = false;
             }
         }
 
@@ -2511,25 +2370,7 @@
             }
         }
 
-        function renderInventoryStatusBar() {
-            const grid = document.getElementById('invPillsGrid');
-            if (!grid) return;
-
-            grid.innerHTML = LAMP_META.map(meta => {
-                const rem = lampRemaining[meta.id] ?? 0;
-                const isSoldOut = rem <= 0;
-                const isLow = !isSoldOut && rem <= 5;
-                const cls = isSoldOut ? 'inv-pill-item soldout' : (isLow ? 'inv-pill-item low' : 'inv-pill-item');
-                const countLabel = isSoldOut ? '已額滿' : `剩餘 ${rem} 盞`;
-
-                return `
-                    <div class="${cls}">
-                        <span class="inv-pill-name">${meta.icon} ${meta.shortName}</span>
-                        <span class="inv-pill-count">${countLabel}</span>
-                    </div>
-                `;
-            }).join('');
-
+        function updateGlobalMainLampAvailability() {
             const mainSoldOut = (lampRemaining.guangming ?? 0) <= 0;
             const globalBanner = document.getElementById('globalMainLampSoldoutBanner');
             const submitBtn = document.getElementById('btnSubmitPray');
@@ -2735,7 +2576,6 @@
                 return;
             }
 
-            // 若已有第 1 位成員填寫地址，新增家庭成員時自動帶入同戶地址方便修改
             const defaultAddr = (!isInitial && membersList.length > 0 && membersList[0].address.trim())
                 ? membersList[0].address.trim()
                 : '';
@@ -2896,6 +2736,7 @@
         function renderAllMembers() {
             const container = document.getElementById('membersContainer');
             const mainRem = lampRemaining.guangming ?? 0;
+            const mainSoldOutGlobal = mainRem <= 0;
 
             container.innerHTML = membersList.map((m, index) => {
                 const isFirst = index === 0;
@@ -3015,7 +2856,7 @@
                                 </select>
                             </div>
 
-                            <!-- 出生年月日與時辰（標準化下拉選單，避免試算表日期格式混亂） -->
+                            <!-- 出生年月日與時辰 -->
                             <div class="form-group form-full">
                                 <label class="form-label" for="mBirthYear-${m.uid}">出生年月日與時辰（疏文登錄） <span class="req">*</span></label>
                                 <div class="birth-picker-wrapper">
@@ -3045,7 +2886,7 @@
                                 </div>
                             </div>
 
-                            <!-- 居住地址（移至出生年月日正下方並設為必填） -->
+                            <!-- 居住地址 -->
                             <div class="form-group form-full">
                                 <label class="form-label" for="mAddress-${m.uid}">居住地址（疏文登錄） <span class="req">*</span></label>
                                 <input type="text" id="mAddress-${m.uid}" class="form-control" placeholder="請填寫完整縣市鄉鎮區街道門牌地址" value="${escapeHtml(m.address)}" oninput="updateMemberField(${m.uid}, 'address', this.value)" required>
@@ -3064,11 +2905,17 @@
                             </div>
                         </div>
 
-                        <!-- 專屬七大祈福聖燈選擇區 -->
+                        <!-- 專屬七大祈福聖燈選擇區（各選項直接顯示即時剩餘盞數） -->
                         <div class="member-lamps-box">
                             <div class="member-lamps-top-bar">
                                 <span class="member-lamps-title">🪔 七大祈福聖燈選擇區（每人每燈限點 1 盞，先點光明燈解鎖副燈）：</span>
-                                <button type="button" class="btn-member-taisui" onclick="applyMemberTaiSuiCombo(${m.uid})" ${mainSoldOut ? 'disabled' : ''}>⚡ 一鍵點亮【光明燈＋太歲燈】($1,600)</button>
+                                <div class="member-lamps-top-actions">
+                                    <button type="button" class="btn-refresh-inv" onclick="fetchLiveInventory(true)" ${isRefreshingInventory ? 'disabled' : ''}>
+                                        <span>🔄</span>
+                                        <span>${isRefreshingInventory ? '同步中...' : '重新整理最新燈座餘額'}</span>
+                                    </button>
+                                    <button type="button" class="btn-member-taisui" onclick="applyMemberTaiSuiCombo(${m.uid})" ${mainSoldOutGlobal ? 'disabled' : ''}>⚡ 一鍵點亮【光明燈＋太歲燈】($1,600)</button>
+                                </div>
                             </div>
 
                             <div class="main-lamp-card ${mainSelected ? 'lit' : (mainSoldOut ? 'soldout' : '')}">
@@ -3309,7 +3156,6 @@
             const grandTotalAmount = grandTotalCount * LAMP_PRICE;
             const primaryAddress = memberPayloads[0] ? memberPayloads[0].address : '';
 
-            let cloudSynced = false;
             try {
                 for (let idx = 0; idx < memberPayloads.length; idx++) {
                     const singleRecord = memberPayloads[idx];
@@ -3327,7 +3173,6 @@
                     });
                 }
 
-                cloudSynced = true;
                 Object.keys(aggregatedLamps).forEach(k => {
                     lampRemaining[k] = Math.max(0, (lampRemaining[k] ?? 0) - aggregatedLamps[k]);
                 });
@@ -3365,7 +3210,8 @@
                     cloudSynced: false
                 });
             } finally {
-                renderInventoryStatusBar();
+                updateGlobalMainLampAvailability();
+                renderAllMembers();
                 submitBtn.disabled = (lampRemaining.guangming ?? 0) <= 0;
                 submitBtn.textContent = (lampRemaining.guangming ?? 0) <= 0
                     ? '🔒 主燈【光明燈】目前額滿（暫停線上登記）'
