@@ -1332,7 +1332,7 @@
             cursor: pointer;
         }
 
-        /* 全戶結緣金即時結算看板 */
+        /* 全戶即時結算看板 */
         .summary-banner {
             background: linear-gradient(135deg, var(--purple-deep), #3B2046);
             color: #FFFFFF;
@@ -1658,7 +1658,7 @@
             <h1 class="hero-title serif">西方直轄無極紫蓮寺</h1>
             <p class="hero-subtitle serif">2027 丁未羊年・12生肖安太歲與七大祈福聖燈</p>
             <p class="hero-desc">
-                一燈能除千年暗，一智能滅萬年愚。本寺奉祀諸佛菩薩與值年太歲星君，啟建「光明燈」為主燈領航，帶動「太歲、智慧、藥師、消災、元辰、財神」六大副燈（每盞結緣金 NT$ 800），支援全戶家庭一次登記並與寺廟燈座餘額即時同步。
+                一燈能除千年暗，一智能滅萬年愚。本寺奉祀諸佛菩薩與值年太歲星君，啟建「光明燈」為主燈領航，帶動「太歲、智慧、藥師、消災、元辰、財神」六大副燈（每盞費用 NT$ 800），支援全戶家庭一次登記並與寺廟燈座餘額即時同步。
             </p>
             <div class="hero-btns">
                 <a href="#zodiacSection" class="btn-hero-primary">🔍 查詢 2027 生肖太歲</a>
@@ -1828,7 +1828,7 @@
              ===================================================================== -->
         <section id="registrationSection" class="card-box">
             <div class="section-header">
-                <span class="section-tag">每盞結緣金 NT$ 800 ・ 每人每燈限點 1 盞 ・ 支援全戶一次登記</span>
+                <span class="section-tag">每盞費用 NT$ 800 ・ 每人每燈限點 1 盞 ・ 支援全戶一次登記</span>
                 <h2 class="section-title serif">紫蓮寺七大聖燈 ＆ 家庭多人線上登記</h2>
                 <p class="section-desc">每位祈福人皆需先點亮主燈【光明燈】（1 盞），方可解鎖點選其餘六大副燈（各限 1 盞）；各燈座剩餘數量與寺廟後台即時同步</p>
             </div>
@@ -1860,7 +1860,7 @@
                         <div class="bank-details">
                             <div><strong>🏛️ 戶名：</strong>温璿詠</div>
                             <div><strong>💳 匯款帳號：</strong><span style="font-family:monospace; font-size:15.5px; font-weight:800;">011506189308</span>（國泰世華銀行 013）</div>
-                            <div><strong>💰 點燈費用：</strong>每盞結緣金一律新台幣 800 元整</div>
+                            <div><strong>💰 點燈費用：</strong>每盞費用為新台幣 800 元整</div>
                         </div>
                         <button type="button" class="btn-copy-bank" onclick="copyBankAccount()">📋 一鍵複製帳號</button>
                     </div>
@@ -1876,20 +1876,20 @@
                             <input type="text" id="inputLast5" class="form-control" placeholder="請輸入轉帳帳號後 5 碼" maxlength="10" inputmode="numeric">
                             <label class="cash-check-row">
                                 <input type="checkbox" id="chkCashPay" onchange="toggleCashPay()">
-                                <span>現場現金繳納結緣金（免填後五碼）</span>
+                                <span>現場現金繳納（免填後五碼）</span>
                             </label>
                         </div>
                     </div>
                 </div>
 
-                <!-- 全戶結緣金即時結算看板 -->
+                <!-- 全戶結緣即時結算看板 -->
                 <div class="summary-banner">
                     <div class="summary-items" id="householdSummaryText">
                         目前共 1 位祈福人｜尚未選擇聖燈（請先為祈福人點亮主燈【光明燈】）
                     </div>
                     <div class="summary-totals">
                         <span class="total-count-label">全戶共 <strong id="grandTotalCount">0</strong> 盞</span>
-                        <span class="total-amount-val serif">結緣金 NT$ <span id="grandTotalAmount">0</span></span>
+                        <span class="total-amount-val serif"> NT$ <span id="grandTotalAmount">0</span></span>
                     </div>
                 </div>
 
@@ -2924,7 +2924,7 @@
                                     <div>
                                         <div class="lamp-title-row">
                                             <span class="lamp-name serif">光明燈（主燈領航・限點 1 盞）</span>
-                                            <span class="lamp-price-tag">結緣金 NT$ 800</span>
+                                            <span class="lamp-price-tag">費用 NT$ 800</span>
                                             ${mainStockBadge}
                                         </div>
                                         <p class="lamp-desc">照亮前途、元辰光彩、智慧增長，點亮後立即解鎖下方六大副燈。</p>
@@ -3149,7 +3149,7 @@
                     `  單號：${subOrderId}\n` +
                     `  生辰：${payload.birth}\n` +
                     `  地址：${payload.address}\n` +
-                    `  聖燈：${payload.mLampSummary}（${mCount}盞 / 結緣金 NT$ ${mAmount.toLocaleString()}）`
+                    `  聖燈：${payload.mLampSummary}（${mCount}盞 /  NT$ ${mAmount.toLocaleString()}）`
                 );
             });
 
@@ -3257,7 +3257,7 @@
                 ...ctx.receiptMemberBlocks,
                 `--------------------`,
                 `全戶總盞數：${ctx.grandTotalCount} 盞`,
-                `結緣金總計：NT$ ${ctx.grandTotalAmount.toLocaleString()} 元`,
+                `總計：NT$ ${ctx.grandTotalAmount.toLocaleString()} 元`,
                 `匯款對帳：${ctx.last5}`
             ].join('\n');
 
@@ -3390,7 +3390,7 @@
 
             ctx.fillStyle = '#A83226';
             ctx.font = 'bold 22px sans-serif';
-            ctx.fillText(`全戶共計 ${d.grandTotalCount} 盞｜結緣金總計：NT$ ${d.grandTotalAmount.toLocaleString()} 元`, 105, curY + boxHeight - 24);
+            ctx.fillText(`全戶共計 ${d.grandTotalCount} 盞｜總計：NT$ ${d.grandTotalAmount.toLocaleString()} 元`, 105, curY + boxHeight - 24);
 
             curY += boxHeight + 42;
             ctx.fillStyle = '#43264E';
